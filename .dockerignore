@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!index.html
+!server.js
+!src/
+!src/**
+!public/
+!public/**
+**/.env*
+**/*.db*
+**/*.log
+**/*.pem
+**/staging-sessions*.json

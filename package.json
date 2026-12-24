@@ -1,0 +1,60 @@
+{
+  "name": "pariksha",
+  "version": "3.0.0",
+  "description": "Bilingual practice tests for English and Marathi learners",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "node server.js --demo",
+    "check": "tsc",
+    "smoke": "sh scripts/check.sh",
+    "backup": "node --env-file-if-exists=.env scripts/maintenance.js backup",
+    "restore": "node scripts/maintenance.js restore",
+    "migrate": "node --env-file-if-exists=.env scripts/maintenance.js migrate",
+    "load": "node scripts/load.js",
+    "dev": "npm run build && npm start",
+    "preflight": "node --env-file-if-exists=.env scripts/preflight.js",
+    "postinstall": "node --input-type=module -e \"import {existsSync} from 'node:fs'; if(existsSync('src/client/main.tsx')) await (await import('vite')).build()\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/noto-sans-devanagari": "5.3.2",
+    "@libsql/client": "0.18.0",
+    "compression": "1.8.2",
+    "exceljs": "4.4.0",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "jszip": "3.10.2",
+    "lucide-react": "1.96.0",
+    "nodemailer": "11.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "vite": "8.4.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "0.12.5",
+      "uuid": "11.1.1"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "private": true
+}

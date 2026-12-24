@@ -1,0 +1,10 @@
+.git/
+.env*
+node_modules/
+dist/
+backups/
+*.db*
+*.log
+*.pem
+staging-sessions*.json
+*.zip
